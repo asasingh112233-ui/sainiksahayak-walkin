@@ -15,8 +15,8 @@
 
 :root{
   --u:calc(100vw / 1440);
-  --ink:#141821; --dark:#0F141E; --mid:#433A2D; --brass:#B8893A; --brass-hi:#D2A65A;
-  --bone:#F1EEE8; --paper:#F7F4ED; --cream:#F1EEE8;
+  --ink:#383F22; --dark:#2F361D; --mid:#4C5729; --olive:#4A5424; --brass:#B8893A; --brass-hi:#D2A65A;
+  --bone:#F1EEE8; --paper:#F6F3EA; --cream:#F1EEE8;
   --ease:cubic-bezier(.22,1,.36,1);
 }
 @media (max-width:1023px){:root{--u:calc(100vw / 1000)}}
@@ -113,9 +113,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 .story{display:grid;grid-template-columns:calc(560 * var(--u)) 1fr;gap:calc(96 * var(--u));padding:calc(150 * var(--u)) calc(34 * var(--u)) 0 calc(66 * var(--u))}
 .label{font-family:'Instrument Serif',serif;font-style:italic;font-size:calc(32 * var(--u));line-height:1;color:var(--ink)}
-.h{font-family:'Archivo',sans-serif;font-stretch:125%;font-variation-settings:'wdth' 125;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;line-height:.9;color:var(--ink)}
+.h{font-family:'Instrument Serif',serif;font-weight:400;letter-spacing:-.01em;line-height:1.04;color:var(--ink)}
 .story .h{font-size:calc(86 * var(--u));margin:calc(40 * var(--u)) 0 calc(36 * var(--u))}
-.body{font-size:calc(19 * var(--u));line-height:1.5;color:#2B2F38;max-width:calc(500 * var(--u))}
+.body{font-size:calc(19 * var(--u));line-height:1.5;color:#4C5040;max-width:calc(500 * var(--u))}
 .story .btn{margin-top:calc(40 * var(--u))}
 .story-card{position:relative;aspect-ratio:1532/1248;overflow:hidden;background:#1d1f24;align-self:start}
 .story-card img,.story-card video{position:absolute;top:0;height:100%;width:108.616%;left:-4.308%;object-fit:cover;opacity:0}
@@ -128,8 +128,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .ph{position:relative;aspect-ratio:268/318;overflow:hidden;background:#9a9a98}
 .ph .img{position:absolute;left:0;top:50%;width:100%;aspect-ratio:4/5;background-image:url(assets/portraits.webp);
   background-size:200% 200%;background-position:calc(var(--x) * 100%) calc(var(--y) * 100%);transform:translateY(calc(-50% + var(--py,0px))) scale(1.08);will-change:transform}
-.card h3{font-family:'Archivo',sans-serif;font-stretch:125%;font-variation-settings:'wdth' 125;font-weight:900;text-transform:uppercase;font-size:calc(22 * var(--u));letter-spacing:-.005em;margin:calc(24 * var(--u)) 0 calc(6 * var(--u)) calc(4 * var(--u))}
-.card p{font-size:calc(15 * var(--u));color:#30343d;margin-left:calc(4 * var(--u))}
+.card h3{font-family:'Instrument Serif',serif;font-weight:400;text-transform:none;font-size:calc(30 * var(--u));letter-spacing:0;margin:calc(18 * var(--u)) 0 calc(6 * var(--u)) calc(4 * var(--u))}
+.card p{font-size:calc(15 * var(--u));color:#D8DBC6;margin-left:calc(4 * var(--u))}
 
 .prices-track{position:relative}
 .prices{position:sticky;top:0;height:var(--vh,100vh);padding:calc(118 * var(--u)) calc(44 * var(--u)) 0 calc(44 * var(--u));overflow:hidden}
@@ -202,6 +202,31 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .col{width:calc(320 * var(--u))}
 }
 @media (prefers-reduced-motion:reduce){.cue svg{animation:none}}
+
+/* ---------- ivory / olive / gold redesign (Pomelo pass, Dec 29 2026) ---------- */
+.services{background:var(--olive);padding-bottom:calc(40 * var(--u));counter-reset:svc}
+.card{counter-increment:svc}
+.card .ph{display:none}
+.card::before{content:"0" counter(svc);font-family:'DM Mono',monospace;font-size:calc(14 * var(--u));letter-spacing:.25em;color:var(--brass-hi);display:block;margin:0 0 0 calc(4 * var(--u))}
+.prices-track,.prices{background:var(--olive)}
+.prices .h{color:var(--bone)}
+.end{background:var(--olive)}
+.story-card{outline:1px solid rgba(176,137,58,.9);outline-offset:calc(12 * var(--u))}
+.calc{display:none}
+.calcs{counter-reset:file}
+.col{width:calc(340 * var(--u));counter-increment:file;transform:rotate(-1.1deg)}
+.col:nth-child(2){transform:rotate(.8deg)}
+.col:nth-child(3){transform:rotate(-.5deg)}
+.col::before{content:"File 0" counter(file);font-family:'DM Mono',monospace;font-size:calc(13 * var(--u));letter-spacing:.18em;color:#C9CDB4;display:block;margin-bottom:calc(14 * var(--u))}
+.paper{margin:0}
+.receipt{-webkit-mask:none;mask:none;position:relative;min-height:calc(380 * var(--u));background:var(--paper);color:#2A2E1C;border-radius:calc(3 * var(--u));padding:calc(34 * var(--u)) calc(22 * var(--u)) calc(30 * var(--u));box-shadow:0 calc(16 * var(--u)) calc(32 * var(--u)) rgba(18,22,8,.35)}
+.receipt::after{content:"FREE";position:absolute;right:calc(24 * var(--u));top:calc(130 * var(--u));font-family:'Archivo',sans-serif;font-stretch:125%;font-variation-settings:'wdth' 125;font-weight:800;font-size:calc(30 * var(--u));letter-spacing:.12em;color:rgba(176,137,58,.7);border:3px solid rgba(176,137,58,.55);padding:calc(4 * var(--u)) calc(14 * var(--u));transform:rotate(-9deg)}
+.visit{padding:calc(120 * var(--u)) calc(34 * var(--u)) calc(30 * var(--u)) calc(66 * var(--u));max-width:calc(760 * var(--u))}
+.visit .h{font-size:calc(64 * var(--u));margin:calc(26 * var(--u)) 0 calc(28 * var(--u))}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:calc(20 * var(--u));background:var(--dark);padding:calc(48 * var(--u)) calc(46 * var(--u))}
+.fw{font-family:'Archivo',sans-serif;font-stretch:125%;font-variation-settings:'wdth' 125;font-weight:800;letter-spacing:.18em;color:var(--brass-hi);font-size:calc(18 * var(--u))}
+.ft{color:#D9DCC8;font-size:calc(15 * var(--u))}
+@media (max-width:767px){.foot{flex-direction:column;align-items:flex-start;gap:calc(12 * var(--u))}.visit{padding:calc(80 * var(--u)) calc(20 * var(--u)) calc(24 * var(--u))}.visit .h{font-size:calc(44 * var(--u))}}
 </style>
 </head>
 <body>
@@ -256,7 +281,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <div class="calcs" id="calcs"></div>
     </div>
   </section>
+  <section class="visit" id="visit">
+    <p class="label rv">Visit the desk</p>
+    <h2 class="h rv" style="--d:.08s">Walk in with your papers.</h2>
+    <p class="body rv" style="--d:.16s">The desk works through your nearest Zila Sainik Welfare Office and the counter at every ECHS Kendra. Carry your service number and the papers you are stuck on; the desk walks you through them, free, in plain language. Pension, CSD, records or a grievance, it is the same door.</p>
+  </section>
+
   <div class="end"></div>
+  <footer class="foot"><span class="fw">SAINIKSAHAYAK</span><span class="ft">Your papers, properly done</span></footer>
 </main>
 
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
